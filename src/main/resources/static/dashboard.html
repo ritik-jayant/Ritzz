@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Ritzz</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ================= LANGUAGE MODAL ================= -->
+  <div class="modal-overlay" id="languageModal">
+    <div class="modal">
+      <div class="modal-title">🖥️ Choose Your Language</div>
+      <div class="modal-subtitle">We'll tailor interview questions to your selected language</div>
+      <div class="option-grid" id="languageOptions">
+        <button class="option-btn" data-value="Java">☕ Java</button>
+        <button class="option-btn" data-value="Python">🐍 Python</button>
+        <button class="option-btn" data-value="JavaScript">🌐 JavaScript</button>
+        <button class="option-btn" data-value="C++">⚙️ C++</button>
+        <button class="option-btn" data-value="SQL">🗃️ SQL</button>
+		<button class="option-btn" data-value=".Net">🗃️ .Net</button>
+      </div>
+      <button class="btn btn-primary" id="langNextBtn" style="width:100%" disabled>
+        Continue →
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= EXPERIENCE MODAL ================= -->
+  <div class="modal-overlay" id="experienceModal">
+    <div class="modal">
+      <div class="modal-title">🎯 Experience Level</div>
+      <div class="modal-subtitle">This helps us ask proper difficulty questions</div>
+      <div class="option-grid" id="experienceOptions" style="grid-template-columns:1fr 1fr 1fr">
+        <button class="option-btn" data-value="Beginner">🌱 Beginner</button>
+        <button class="option-btn" data-value="Intermediate">🚀 Intermediate</button>
+        <button class="option-btn" data-value="Advanced">⭐ Advanced</button>
+      </div>
+      <button class="btn btn-primary" id="expSaveBtn" style="width:100%" disabled>
+        Start Dashboard 🎉
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= DASHBOARD ================= -->
+  <div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">Rit<span>zz</span></div>
+
+      <div class="sidebar-profile">
+        <div class="profile-avatar" id="profileAvatar">?</div>
+        <div>
+          <div class="profile-name" id="profileName">Loading...</div>
+          <div class="profile-email" id="profileEmail">...</div>
+        </div>
+      </div>
+
+      <div class="sidebar-info">
+        <div class="info-item">
+          <span class="info-label">Language</span>
+          <span class="info-value" id="sidebarLang">—</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Experience</span>
+          <span class="info-value" id="sidebarExp">—</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Questions</span>
+          <span class="info-value" id="questionCount">0</span>
+        </div>
+        <div class="info-item">
+          <span class="info-label">Status</span>
+          <span class="info-value" id="sessionStatus">Idle</span>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button class="btn btn-primary" id="startInterviewBtn">▶ Start Interview</button>
+        <button class="btn btn-danger" id="stopInterviewBtn" disabled>⏹ Stop Interview</button>
+        <button class="btn btn-outline btn-sm" id="changeSettingsBtn">⚙ Change Settings</button>
+        <button class="btn btn-outline btn-sm" id="logoutBtn" style="margin-top:auto">↩ Logout</button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="dashboard-main">
+      <div class="dashboard-header">
+        <div>
+          <h2>Mock Interview Session</h2>
+          <p style="font-size:0.85rem;color:gray;margin-top:0.25rem">
+            Answer questions by typing or using microphone
+          </p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.5rem">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText" style="font-size:0.85rem;color:var(--text-muted)">Ready to Start</span>
+        </div>
+      </div>
+
+      <!-- CHAT -->
+      <div class="chat-container">
+        <div class="chat-header">
+          <div class="chat-ai-avatar">🤖</div>
+          <div>
+            <div class="chat-ai-name">Ritzz Interviewer</div>
+            <div class="chat-ai-status" id="aiStatus">Ready</div>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+          <div class="message ai-message">
+            <div class="message-avatar">🤖</div>
+            <div>
+              <div class="message-bubble">
+                👋 Welcome to Ritzz Mock Interview.
+                Click <strong>Start Interview</strong> to begin your session.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="chat-input-wrap">
+            <textarea
+              id="chatInput"
+              class="chat-input"
+              placeholder="Type your answer..."
+              rows="1"
+              disabled
+            ></textarea>
+          </div>
+          <button class="voice-btn" id="voiceBtn" disabled>🎤</button>
+          <button class="btn btn-primary btn-sm" id="sendBtn" disabled>Send</button>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- FIX: auth.js must be loaded BEFORE dashboard.js so requireAuth/logout/etc are available -->
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/dashboard.js"></script>
+
+</body>
+</html>

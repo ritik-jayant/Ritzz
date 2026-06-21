@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Log In — Ritzz</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">Rit<span>zz</span></div>
+      <div class="auth-subtitle">Start Interview Preparation</div>
+
+      <h2 class="auth-title">Welcome Back</h2>
+      <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin-bottom:1.75rem">
+        Continue your interview preparation journey
+      </p>
+
+      <div class="alert alert-error" id="errorAlert"></div>
+      <div class="alert alert-success" id="successAlert"></div>
+
+      <form id="loginForm">
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="ritik@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="Your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem" id="loginBtn">
+          Log In
+        </button>
+      </form>
+
+      <div class="auth-switch">
+        Don't have an account? <a href="signup.html">Sign Up Free</a>
+      </div>
+      <div style="text-align:center;margin-top:1.5rem">
+        <a href="index.html" style="font-size:0.8rem;color:var(--text-muted)">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    // Redirect if already logged in
+//    if (localStorage.getItem('ritzz_token')) {
+  //    window.location.href = 'dashboard.html';
+    //}
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const errorAlert = document.getElementById('errorAlert');
+      const successAlert = document.getElementById('successAlert');
+
+      errorAlert.classList.remove('show');
+      successAlert.classList.remove('show');
+
+      const data = {
+        email: document.getElementById('email').value.trim(),
+        password: document.getElementById('password').value
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Logging In...';
+
+      try {
+        const result = await login(data);
+
+        // FIX: Save token to localStorage (not sessionStorage)
+        // so that api.js authHeaders() and auth.js requireAuth() can read it
+        localStorage.setItem('ritzz_token', result.token);
+        localStorage.setItem('ritzz_user', JSON.stringify({
+          fullName: result.fullName,
+          email: result.email,
+          language: result.language || '',
+          experience: result.experience || ''
+        }));
+
+        successAlert.textContent = '✅ Login successful! Redirecting...';
+        successAlert.classList.add('show');
+
+        setTimeout(() => window.location.href = 'dashboard.html', 800);
+      } catch (err) {
+        errorAlert.textContent = '❌ ' + (err.message || 'Invalid credentials. Please try again.');
+        errorAlert.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Log In';
+      }
+    });
+  </script>
+</body>
+</html>

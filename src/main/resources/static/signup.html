@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign Up — Ritzz</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-card">
+      <div class="auth-logo">Rit<span>zz</span></div>
+      <div class="auth-subtitle">Start Interview Preparation</div>
+
+      <h2 class="auth-title">Create Your Account</h2>
+      <p style="text-align:center;font-size:0.85rem;color:var(--text-muted);margin-bottom:1.75rem">
+        Join thousands of students acing their interviews
+      </p>
+
+      <div class="alert alert-error" id="errorAlert"></div>
+      <div class="alert alert-success" id="successAlert"></div>
+
+      <form id="signupForm">
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <input type="text" id="fullName" class="form-input" placeholder="Ritik Jayant" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input type="email" id="email" class="form-input" placeholder="ritik@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Date of Birth</label>
+          <input type="date" id="dob" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <input type="password" id="password" class="form-input" placeholder="Min. 6 characters" required minlength="6" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:0.5rem" id="signupBtn">
+          Create Account
+        </button>
+      </form>
+
+      <div class="auth-switch">
+        Already have an account? <a href="login.html">Log In</a>
+      </div>
+      <div style="text-align:center;margin-top:1.5rem">
+        <a href="index.html" style="font-size:0.8rem;color:var(--text-muted)">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.getElementById('signupForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('signupBtn');
+      const errorAlert = document.getElementById('errorAlert');
+      const successAlert = document.getElementById('successAlert');
+
+      errorAlert.classList.remove('show');
+      successAlert.classList.remove('show');
+
+      const data = {
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        dob: document.getElementById('dob').value,
+        password: document.getElementById('password').value
+      };
+
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Creating Account...';
+
+      try {
+        await signup(data);
+        successAlert.textContent = '✅ Account created! Redirecting to login...';
+        successAlert.classList.add('show');
+        setTimeout(() => window.location.href = 'login.html', 500);
+      } catch (err) {
+        errorAlert.textContent = '❌ ' + (err.message || 'Signup failed. Please try again.');
+        errorAlert.classList.add('show');
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>
